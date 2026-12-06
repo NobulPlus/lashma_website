@@ -8,7 +8,7 @@ const trustPills = [
 ];
 
 const stats = [
-  { value: '1.98M+', label: 'Lives Covered' },
+  { value: '2.01M+', label: 'Lives Covered' },
   { value: '840+', label: 'Care Providers' },
   { value: '4', label: 'Available Plans' },
 ];

@@ -7,15 +7,21 @@ function ScrollToTop() {
   useEffect(() => {
     if (hash) {
       const id = hash.replace('#', '');
-      requestAnimationFrame(() => {
+      // Lazy-loaded pages may not have rendered yet, so retry for up to ~2s.
+      let tries = 0;
+      let timer;
+      const attempt = () => {
         const el = document.getElementById(id);
         if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (tries++ < 20) {
+          timer = setTimeout(attempt, 100);
         } else {
           window.scrollTo(0, 0);
         }
-      });
-      return;
+      };
+      attempt();
+      return () => clearTimeout(timer);
     }
     window.scrollTo(0, 0);
   }, [pathname, hash]);

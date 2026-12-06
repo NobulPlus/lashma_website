@@ -14,7 +14,9 @@ const Maintenance  = lazy(() => import('./Components/Pages/Maintenance/Maintenan
 const MarketingAgent = lazy(() => import('./Components/Pages/Resources/Marketing-Agent'));
 const Cookies      = lazy(() => import('./Components/Pages/Resources/Cookies'));
 const Privacy      = lazy(() => import('./Components/Pages/Resources/Privacy'));
+const FAQ          = lazy(() => import('./Components/Pages/FAQ/FAQ'));
 const PageNotFound = lazy(() => import('./Components/Pages/PageNotFound/PageNotFound'));
+const PowerBIDashboard = lazy(() => import('./Components/Pages/PowerBIDashboard'));
 
 import Layout       from './Components/Layout/Layout';
 import ScrollToTop  from './Components/ScrollToTop/ScrollToTop';
@@ -41,8 +43,11 @@ function App() {
             <Route path="marketing-agents" element={<MarketingAgent />} />
             <Route path="cookies-policy"   element={<Cookies />} />
             <Route path="privacy"          element={<Privacy />} />
+            <Route path="faq"              element={<FAQ />} />
+
             <Route path="*"                element={<PageNotFound />} />
           </Route>
+          <Route path="/dashboard" element={<PowerBIDashboard />} />
         </Routes>
       </Suspense>
     </Router>

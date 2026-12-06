@@ -9,6 +9,8 @@ import jaara from '../../../assets/doc/jaara.pdf';
 import jaaraPlus from '../../../assets/doc/jaaraPlus.pdf';
 import seniors from '../../../assets/doc/seniors.pdf';
 import PlanComparison from './PlanComparison';
+import WellnessCheck from './WellnessCheck';
+import { faqs as allFaqs } from '../../../data/faqs';
 
 // ─── Plan data ────────────────────────────────────────────────────────────────
 const plansData = [
@@ -131,32 +133,9 @@ const audiences = [
 ];
 
 // ─── FAQ Data ─────────────────────────────────────────────────────────────────
-const faqs = [
-  {
-    q: 'Who can enroll in the ILERA EKO scheme?',
-    a: 'Any resident of Lagos State can enroll, whether you are employed, self-employed, a trader, a student, or a senior citizen. The Diaspora Plan also allows Nigerians abroad to sponsor family members in Lagos.',
-  },
-  {
-    q: 'What does the annual premium cover?',
-    a: 'Your premium covers all services listed in your chosen benefit package: consultations, specialist visits, hospital stays, maternity care, eye care, and more. There are no hidden co-payments for listed services.',
-  },
-  {
-    q: 'Can I change my hospital after enrolling?',
-    a: 'Yes. You can change your designated healthcare provider through the LASHMA portal or by calling our helpline. The option is available once per policy year or in exceptional circumstances.',
-  },
-  {
-    q: 'Is there a waiting period before I can use my benefits?',
-    a: 'For most benefits, coverage is instant upon premium payment. Annual medical screening begins from Year 2. Cancer treatment coverage also activates from the second year of continuous enrollment.',
-  },
-  {
-    q: 'Does the plan cover pre-existing conditions?',
-    a: 'LASHMA covers a broad range of conditions. Pre-existing conditions are generally covered after a defined waiting period and are subject to the terms of your selected plan. Please review your benefit package PDF for specifics.',
-  },
-  {
-    q: 'How do I pay my premium?',
-    a: 'You can pay online via the Myclinify portal (card, bank transfer, USSD), or visit any LASHMA accredited payment point. Corporate groups can arrange direct debit. Visit lashma.myclinify.com/paypolicy for details.',
-  },
-];
+// A short selection from the official ILERA EKO FAQ (full list on /faq).
+const PLAN_FAQ_IDS = [166, 5, 31, 33, 69, 64, 196];
+const faqs = PLAN_FAQ_IDS.map((id) => allFaqs.find((f) => f.id === id));
 
 // ─── FAQ Item component ───────────────────────────────────────────────────────
 const FaqItem = ({ item, isOpen, onToggle }) => (
@@ -366,6 +345,9 @@ const Plan = () => {
       {/* Comparison table */}
       <PlanComparison />
 
+      {/* Annual wellness check */}
+      <WellnessCheck />
+
       {/* FAQ */}
       <section id="faq" className="bg-gray-50">
         <div className="section-container">
@@ -382,7 +364,7 @@ const Plan = () => {
           </motion.div>
 
           <div className="max-w-3xl mx-auto space-y-3">
-            {faqs.map((item, i) => (
+            {faqs.filter(Boolean).map((item, i) => (
               <FaqItem
                 key={i}
                 item={item}
@@ -400,13 +382,13 @@ const Plan = () => {
             transition={{ duration: 0.5 }}
             className="text-center mt-14"
           >
-            <p className="text-gray-500 text-sm mb-4">Still have questions? Our team is ready to help.</p>
+            <p className="text-gray-500 text-sm mb-4">Have another question? We have answered over 230 of them.</p>
             <Link
-              to="/contact"
+              to="/faq"
               className="inline-flex items-center gap-2 px-7 py-3 rounded-full font-semibold text-white text-sm no-underline transition-all duration-300 hover:-translate-y-0.5"
               style={{ background: 'linear-gradient(to right, #f28201, #f59e0b)' }}
             >
-              Contact Us
+              See all FAQs
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>

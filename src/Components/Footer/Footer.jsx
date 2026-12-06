@@ -173,7 +173,7 @@ const Footer = () => {
                 { label: 'Health Plans', to: '/plan' },
                 { label: 'Help Desk', to: '/contact' },
                 { label: 'Our Network', to: '/provider' },
-                { label: 'FAQ', to: '/plan#faq' },
+                { label: 'FAQ', to: '/faq' },
 
               ].map((item) => (
                 <li key={item.label}>

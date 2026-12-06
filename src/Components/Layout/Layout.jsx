@@ -3,6 +3,7 @@ import CookieConsent from 'react-cookie-consent';
 import Header from '../Heading/Header';
 import Footer from '../Footer/Footer';
 import ScrollTrigger from 'react-scroll-trigger';
+import WellnessPosterPopup from '../PublicNotice/WellnessPosterPopup';
 
 const Layout = () => {
   return (
@@ -11,6 +12,7 @@ const Layout = () => {
       <Header />
       <Outlet />
       <Footer />
+      <WellnessPosterPopup />
       <CookieConsent
         location="bottom"
         buttonText="Accept All Cookies"
