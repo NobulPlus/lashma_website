@@ -8,9 +8,9 @@ const trustPills = [
 ];
 
 const stats = [
-  { value: '2.01M+', label: 'Lives Covered' },
+  { value: '2.03M+', label: 'Lives Covered' },
   { value: '840+', label: 'Care Providers' },
-  { value: '4', label: 'Available Plans' },
+  { value: '3', label: 'Available Plans' },
 ];
 
 const Head = () => {
@@ -78,7 +78,7 @@ const Head = () => {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="text-slate-400 text-lg leading-relaxed max-w-2xl mx-auto mb-8"
         >
-          Cost-effective healthcare plans designed for every Lagos resident: individuals, families, seniors, and the diaspora. Choose a plan and start accessing quality care.
+          Cost-effective healthcare plans designed for every Lagos resident: individuals, families, and seniors. Choose a plan and start accessing quality care.
         </motion.p>
 
         {/* Trust pills */}

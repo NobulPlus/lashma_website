@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import logo from '../../assets/lashma-logo.png';
 import jaara from '../../assets/doc/jaara.pdf';
 import jaaraPlus from '../../assets/doc/jaaraPlus.pdf';
-import diaspora from '../../assets/doc/diaspora.pdf';
 import seniorsPlan from '../../assets/doc/seniorsPlan.pdf';
 
 const socialLinks = [
@@ -197,7 +196,6 @@ const Footer = () => {
                 { label: 'Standard Jaara Plan', href: jaara },
                 { label: 'Standard Jaara Plus Plan', href: jaaraPlus },
                 { label: 'Senior Plan', href: seniorsPlan },
-                { label: 'Diaspora Plan', href: diaspora },
               ].map((item) => (
                 <li key={item.label}>
                   <a

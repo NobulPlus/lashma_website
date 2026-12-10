@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Head from './head';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import diaspora from '../../../assets/doc/diaspora.pdf';
 import jaara from '../../../assets/doc/jaara.pdf';
 import jaaraPlus from '../../../assets/doc/jaaraPlus.pdf';
 import seniors from '../../../assets/doc/seniors.pdf';
@@ -77,27 +76,6 @@ const plansData = [
     popular: false,
     enrollLink: 'https://lashma.myclinify.com/register',
   },
-  {
-    id: 4,
-    name: 'Diaspora Plan',
-    tagline: 'Cover your family from anywhere',
-    price: 'Contact Us',
-    priceNote: 'sponsor loved ones in Lagos',
-    pdf: diaspora,
-    gradient: 'from-emerald-500 to-teal-600',
-    glow: 'rgba(16,185,129,0.12)',
-    borderActive: 'border-emerald-200',
-    badgeBg: 'bg-emerald-50',
-    badgeText: 'text-emerald-700',
-    icon: (
-      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-    ),
-    highlights: ['For Nigerians living abroad', 'Online enrollment & payment', 'Full LASHMA benefits for family'],
-    popular: false,
-    enrollLink: 'https://lashma.myclinify.com/register',
-  },
 ];
 
 // ─── Who Is This For ──────────────────────────────────────────────────────────
@@ -122,13 +100,6 @@ const audiences = [
     desc: 'Specialised coverage including physiotherapy, home nursing, and enhanced specialist access.',
     tag: "Senior's Plan",
     color: 'from-cyan-500 to-sky-600',
-  },
-  {
-    icon: '✈️',
-    title: 'Diaspora',
-    desc: 'Living abroad? Sponsor quality healthcare for your parents, siblings, or family in Lagos.',
-    tag: 'Diaspora Plan',
-    color: 'from-emerald-500 to-teal-600',
   },
 ];
 
@@ -272,7 +243,7 @@ const Plan = () => {
         <title>LASHMA | Ilera Eko Health Plans | Your Good Health, Our Mandate</title>
         <meta
           name="description"
-          content="Explore ILERA EKO health plans by LASHMA — Standard Jaara, Jaara Plus, Seniors, and Diaspora plans. Affordable, quality healthcare coverage for every Lagos resident."
+          content="Explore ILERA EKO health plans by LASHMA — Standard Jaara, Jaara Plus, and Seniors plans. Affordable, quality healthcare coverage for every Lagos resident."
         />
         <link rel="canonical" href="/plan" />
       </Helmet>
@@ -295,7 +266,7 @@ const Plan = () => {
             <p className="section-subheading">Every plan is crafted for a specific need. Find yours.</p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {audiences.map((a, i) => (
               <motion.div
                 key={i}
@@ -334,7 +305,7 @@ const Plan = () => {
             <p className="section-subheading">All plans include telemedicine, specialist access, and government-regulated benefits.</p>
           </motion.div>
 
-          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto items-start">
+          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto items-start">
             {plansData.map((plan, index) => (
               <PlanCard key={plan.id} plan={plan} index={index} />
             ))}
