@@ -4,6 +4,7 @@ import ReactGA from 'react-ga4';
 import { Helmet } from 'react-helmet-async';
 import SurveyBanner from './SurveyBanner';
 import MilestoneBanner from './MilestoneBanner';
+import TelegramBanner from './TelegramBanner';
 
 import YoutubeVid from '../layouts/YoutubeVid/YoutubeVid';
 import Testimonials from '../layouts/Testimonials/Testimonials';
@@ -55,6 +56,9 @@ const Home = () => {
 
       {/* Engagement & surveys after core story */}
       <SurveyBanner />
+
+      {/* Official Telegram Community Banner */}
+      <TelegramBanner />
 
       <WhyLashma />
       <Break />

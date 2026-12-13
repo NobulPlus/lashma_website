@@ -2,6 +2,7 @@ import React from 'react'
 import Gmaps from '../../layouts/GMaps/Gmaps'
 import ContactUs from '../../layouts/Contact/Contact'
 import ContactForm from '../../layouts/Contact/ContactForm'
+import TelegramBanner from '../../Home/TelegramBanner'
 
 
 const Contact = () => {
@@ -12,6 +13,7 @@ const Contact = () => {
           <ContactUs />
           <ContactForm />
         </div>
+        <TelegramBanner />
     </>
   )
 }
