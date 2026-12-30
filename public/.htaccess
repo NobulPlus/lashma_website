@@ -1,0 +1,17 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Send browsers on mail.lashma.com to the main site.
+  # .well-known is skipped so SSL certificate checks keep working.
+  RewriteCond %{HTTP_HOST} ^mail\.lashma\.com$ [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ https://lashma.com%{REQUEST_URI} [R=301,L]
+
+  # Allow existing files and directories
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+
+  # Redirect everything else to index.html
+  RewriteRule ^ index.html [L]
+</IfModule>

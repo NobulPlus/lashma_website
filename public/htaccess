@@ -9,3 +9,9 @@
   # Redirect everything else to index.html
   RewriteRule ^ index.html [L]
 </IfModule>
+
+<FilesMatch "\.flf$">
+  <IfModule mod_headers.c>
+    Header set Content-Disposition "attachment"
+  </IfModule>
+</FilesMatch>
